@@ -1,0 +1,94 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section rule like Jake
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Bullets spacing
+\setlist[itemize]{leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=2pt}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+  \textbf{\Huge \scshape John Doe} \\ \vspace{1pt}
+  \small
+  123-456-7890 $|$ \href{mailto:john.doe@example.com}{\underline{john.doe@example.com}} $|$ College Park, MD $|$ \href{linkedin.com/in/johndoe}{\underline{LinkedIn}} $|$ \href{github.com/johndoe}{\underline{GitHub}} $|$ \href{johndoe.com}{\underline{Website}}
+\end{center}
+
+% ---------- EDUCATION ----------
+\section{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ University of Maryland } & College Park, MD \\
+        \textit{\small Bachelor of Science in Computer Science, Minor in Statistics} & \textit{\small Expected May 2025} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Achieved Dean's List for multiple semesters (2022-2024). }\resumeItem{ Participated in hackathons, winning a sponsor prize for a blockchain-based file verification system. }    \end{itemize}
+\end{itemize}
+
+% ---------- EXPERIENCE ----------
+\section{Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Capital One } & Summer 2023 -- Summer 2023 \\
+        \textit{\small Software Engineering Intern} & \textit{\small McLean, VA} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Developed internal tooling for data visualization using React and AWS Lambda, enhancing data accessibility for teams. }\resumeItem{ Collaborated with cross-functional teams to implement cloud services, improving deployment efficiency. }    \end{itemize}
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Northrop Grumman } & Summer 2024 -- Summer 2024 \\
+        \textit{\small Software Engineer Intern} & \textit{\small Redondo Beach, CA} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Automated DevOps processes using Jenkins pipelines, reducing deployment time by 30\%. }\resumeItem{ Contributed to backend development in Java, improving system performance and reliability. }    \end{itemize}
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ University of Maryland } & Fall 2023 -- Spring 2024 \\
+        \textit{\small Teaching Assistant} & \textit{\small College Park, MD} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Assisted 50+ students in debugging Java code, enhancing their programming skills and understanding. }\resumeItem{ Led lab sessions, fostering a collaborative learning environment. }    \end{itemize}
+\end{itemize}
+
+% ---------- PROJECTS ----------
+\section{Projects}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \small \textbf{ Machine Learning Project } &  \\
+        \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Developed a predictive model for NBA player performance using Python, pandas, and scikit-learn, achieving 85\% accuracy. }\resumeItem{ Participated in a data science competition on Kaggle, enhancing skills in machine learning and data analysis. }    \end{itemize}
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \small \textbf{ Web App Development } &  \\
+        \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Built a web app to connect students for study partnerships using Node.js, Express, and MongoDB, improving student collaboration. }\resumeItem{ Implemented user authentication and database management, ensuring data security and integrity. }    \end{itemize}
+\end{itemize}
+
+% ---------- SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item \small Proficient in C++, Python, Java, AWS, React, and machine learning; experienced in performance analysis and software development.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section rule like Jake
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Bullets spacing
+\setlist[itemize]{leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=2pt}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+  \textbf{\Huge \scshape John Doe} \\ \vspace{1pt}
+  \small
+  123-456-7890 $|$ \href{mailto:johndoe@example.com}{\underline{johndoe@example.com}} $|$ Midwest, USA $|$ \href{linkedin.com/in/johndoe}{\underline{LinkedIn}} $|$ \href{github.com/johndoe}{\underline{GitHub}} $|$ \href{johndoe.dev}{\underline{Website}}
+\end{center}
+
+% ---------- EDUCATION ----------
+\section{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Midwest State University } & Midwest, USA \\
+        \textit{\small Bachelor of Science in Computer Science} & \textit{\small 2022 - Present} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Completed coursework in Data Structures, Algorithms, Operating Systems, and Databases. }\resumeItem{ Developed a compiler in C as a class project, enhancing understanding of computer architecture. }    \end{itemize}
+\end{itemize}
+
+% ---------- EXPERIENCE ----------
+\section{Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Acme Software Solutions } & May 2024 -- Aug 2024 \\
+        \textit{\small Software Engineering Intern} & \textit{\small Remote} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Built APIs in Python using Flask, integrating with AWS Lambda for deployment. }\resumeItem{ Reduced API latency 28\% by profiling Flask endpoints and adding async IO. }    \end{itemize}
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ University Tech Services } & Sept 2023 -- May 2024 \\
+        \textit{\small IT Support Technician} & \textit{\small Midwest, USA} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Resolved technical issues for faculty, improving service efficiency. }\resumeItem{ Maintained campus IT systems, ensuring 99\% uptime. }    \end{itemize}
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Personal Projects } & Summer 2023 -- Present \\
+        \textit{\small Software Developer} & \textit{\small Midwest, USA} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Developed a personal finance tracker using React and Flask, enhancing personal budgeting. }\resumeItem{ Created a machine learning model to classify emotions in text, utilizing scikit-learn. }    \end{itemize}
+\end{itemize}
+
+% ---------- PROJECTS ----------
+
+% ---------- SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item \small Proficient in Python and C++, with experience in performance analysis, software development, and machine learning.
+\end{itemize}
+
+\end{document}

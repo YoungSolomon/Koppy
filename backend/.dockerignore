@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+storage/user_data/artifacts/*
+*.pyc
+*.pyo
+*.log

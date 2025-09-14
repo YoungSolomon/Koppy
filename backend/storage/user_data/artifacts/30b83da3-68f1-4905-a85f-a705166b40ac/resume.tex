@@ -1,0 +1,87 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section rule like Jake
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Bullets spacing
+\setlist[itemize]{leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=2pt}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+  \textbf{\Huge \scshape John Doe} \\ \vspace{1pt}
+  \small
+  123-456-7890 $|$ \href{mailto:johndoe@example.com}{\underline{johndoe@example.com}} $|$ Midwest, USA $|$ \href{linkedin.com/in/johndoe}{\underline{LinkedIn}} $|$ \href{github.com/johndoe}{\underline{GitHub}} $|$ \href{johndoe.com}{\underline{Website}}
+\end{center}
+
+% ---------- EDUCATION ----------
+\section{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Midwest State University } & Midwest, USA \\
+        \textit{\small Bachelor of Science in Computer Science} & \textit{\small 2022 - Present} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Completed coursework in Data Structures, Algorithms, Operating Systems, and Databases. }\resumeItem{ Developed a compiler in C as a capstone project, enhancing understanding of system architecture. }    \end{itemize}
+\end{itemize}
+
+% ---------- EXPERIENCE ----------
+\section{Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ Acme Software Solutions } & May 2024 -- Aug 2024 \\
+        \textit{\small Software Engineering Intern} & \textit{\small Remote} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Built APIs in Python with Flask, integrating with AWS Lambda, leading to production deployment. }\resumeItem{ Conducted performance analysis of backend services, identifying bottlenecks and optimizing response times. }    \end{itemize}
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{ University Tech Services } & Sept 2023 -- May 2024 \\
+        \textit{\small IT Support Technician} & \textit{\small Midwest, USA} \\
+    \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Resolved technical issues for faculty, improving service response time by 20\%. }\resumeItem{ Maintained IT infrastructure, ensuring 99\% uptime for campus services. }    \end{itemize}
+\end{itemize}
+
+% ---------- PROJECTS ----------
+\section{Projects}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \small \textbf{ Personal Projects } & Summer 2023 — Present \\
+        \end{tabular*}
+    \begin{itemize}
+\resumeItem{ Developed a personal finance tracker using React and Flask, enhancing personal budgeting capabilities. }\resumeItem{ Created a machine learning model to classify emotions in text, utilizing scikit-learn and Kaggle datasets. }    \end{itemize}
+\end{itemize}
+
+% ---------- SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item \small Proficient in Python and C++, with experience in performance analysis, AWS, and machine learning.
+\end{itemize}
+
+\end{document}

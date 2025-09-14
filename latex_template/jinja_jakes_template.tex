@@ -1,0 +1,190 @@
+\documentclass[letterpaper,11pt]{article}
+
+% --- Core packages ---
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp} % for \textasciitilde and \textasciicircum
+
+
+% --- Jake-like margins (tight) ---
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+% --- Accessibility ---
+\pdfgentounicode=1
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% --- Section rule like Jake ---
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% --- Lists + bullet helper ---
+\setlist[itemize]{leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=2pt}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\begin{document}
+
+% =======================
+% ======= HEADER ========
+% =======================
+\begin{center}
+  \textbf{\Huge \scshape {{ header.name|texescape }}} \\ \vspace{1pt}
+  \small
+  {% set parts = [] %}
+
+  {% if header.phone %}{% set _ = parts.append(header.phone|texescape) %}{% endif %}
+  {% if header.email %}
+    {% set email_safe = header.email|texescape %}
+    {% set _ = parts.append("\href{mailto:" ~ email_safe ~ "}{\\underline{" ~ email_safe ~ "}}") %}
+  {% endif %}
+  {% if header.location %}{% set _ = parts.append(header.location|texescape) %}{% endif %}
+  {% if header.linkedin %}{% set _ = parts.append("\\href{" ~ header.linkedin|texescape ~ "}{\\underline{LinkedIn}}") %}{% endif %}
+  {% if header.github %}{% set _ = parts.append("\\href{" ~ header.github|texescape ~ "}{\\underline{GitHub}}") %}{% endif %}
+  {% if header.website %}{% set _ = parts.append("\\href{" ~ header.website|texescape ~ "}{\\underline{Website}}") %}{% endif %}
+
+  {{ parts | join(" $|$ ") | safe }}
+\end{center}
+
+% ==========================
+% ======= EDUCATION ========
+% ==========================
+{% set edu_items = [] %}
+{% if education %}
+  {% for e in education %}
+    {% if e.school or e.degree or e.dates or e.location or (e.bullets and e.bullets|length>0) %}
+      {% set _ = edu_items.append(e) %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if edu_items and edu_items|length > 0 %}
+\section{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  {% for e in edu_items %}
+  \item
+    \begin{tabularx}{0.97\textwidth}[t]{X r}
+      \textbf{ {{ e.school|default("")|texescape }} } & {{ e.location|default("")|texescape }} \\
+      \textit{\small {{ e.degree|default("")|texescape }}} & \textit{\small {{ e.dates|default("")|texescape }}}
+    \end{tabularx}
+    {% if e.bullets %}
+      {% set bullets = e.bullets | select | list %}
+      {% if bullets and bullets|length > 0 %}
+      \begin{itemize}
+        {% for b in bullets %}
+          \resumeItem{ {{ b|texescape }} }
+        {% endfor %}
+      \end{itemize}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+\end{itemize}
+{% endif %}
+
+% ===========================
+% ======= EXPERIENCE ========
+% ===========================
+{% set exp_items = [] %}
+{% if experience %}
+  {% for x in experience %}
+    {% set has_dates = (x.dates or x.start or x.end) %}
+    {% set has_any = (x.company or x.role or x.location or has_dates or (x.bullets and x.bullets|length>0)) %}
+    {% if has_any %}{% set _ = exp_items.append(x) %}{% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if exp_items and exp_items|length > 0 %}
+\section{Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  {% for x in exp_items %}
+  {% set dates = x.dates if x.dates else ((x.start|default("") ~ (" -- " if x.end else "") ~ x.end|default(""))) %}
+  \item
+    \begin{tabularx}{0.97\textwidth}[t]{X r}
+      \textbf{ {{ x.company|default("")|texescape }} } & {{ dates|texescape }} \\
+      \textit{\small {{ x.role|default("")|texescape }}} & \textit{\small {{ x.location|default("")|texescape }}}
+    \end{tabularx}
+    {% if x.bullets %}
+      {% set bullets = x.bullets | select | list %}
+      {% if bullets and bullets|length > 0 %}
+      \begin{itemize}
+        {% for b in bullets %}
+          \resumeItem{ {{ b|texescape }} }
+        {% endfor %}
+      \end{itemize}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+\end{itemize}
+{% endif %}
+
+% =========================
+% ======= PROJECTS ========
+% =========================
+{% set proj_items = [] %}
+{% if projects %}
+  {% for p in projects %}
+    {% set has_dates = (p.dates) %}
+    {% set has_any = (p.role or p.location or has_dates or (p.bullets and p.bullets|length>0)) %}
+    {% if has_any %}{% set _ = proj_items.append(p) %}{% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if proj_items and proj_items|length > 0 %}
+\section{Projects}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  {% for p in proj_items %}
+  \item
+    \begin{tabularx}{0.97\textwidth}[t]{X r}
+      \small \textbf{ {{ (p.role or "Project")|texescape }} } & {{ p.dates|default("")|texescape }}
+    \end{tabularx}
+    {% if p.bullets %}
+      {% set bullets = p.bullets | select | list %}
+      {% if bullets and bullets|length > 0 %}
+      \begin{itemize}
+        {% for b in bullets %}
+          \resumeItem{ {{ b|texescape }} }
+        {% endfor %}
+      \end{itemize}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+\end{itemize}
+{% endif %}
+
+% ============================
+% ======= TECH SKILLS ========
+% ============================
+{% set skills_map = skills if skills else {} %}
+{% set has_summary = (skills_map.summary is defined and skills_map.summary) %}
+{% set categories = [] %}
+{% for k,v in skills_map.items() if k != 'summary' %}
+  {% if v %}{% set _ = categories.append([k, v]) %}{% endif %}
+{% endfor %}
+
+{% if has_summary or (categories and categories|length > 0) %}
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  {% if categories and categories|length > 0 %}
+    {% for pair in categories %}
+      {% set label = pair[0] %}
+      {% set val = pair[1] %}
+      \item \small \textbf{ {{ label|title|texescape }}:} {{ (val if val is string else (val|join(", ")))|texescape }}
+    {% endfor %}
+  {% elif has_summary %}
+    \item \small {{ skills_map.summary|texescape }}
+  {% endif %}
+\end{itemize}
+{% endif %}
+
+\end{document}
